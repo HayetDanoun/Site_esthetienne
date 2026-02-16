@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Studio Nour — Esthéticienne | Réservation en ligne</title>
+  <meta name="description" content="Studio Nour — soins du visage, cils, sourcils, épilation. Réservez votre rendez-vous en 1 clic (WhatsApp / téléphone)." />
+
+  <style>
+    :root{
+      --bg:#fbf6ef;
+      --card:#ffffff;
+      --text:#1f1f1f;
+      --muted:#6b6b6b;
+      --accent:#b08c5a;
+      --accent2:#1f1f1f;
+      --border:rgba(0,0,0,.08);
+      --shadow:0 12px 30px rgba(0,0,0,.08);
+      --radius:18px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      background:var(--bg);
+      color:var(--text);
+      line-height:1.35;
+    }
+    a{color:inherit; text-decoration:none}
+    .container{max-width:1080px; margin:0 auto; padding:0 18px}
+    .nav{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(10px);
+      background:rgba(251,246,239,.85);
+      border-bottom:1px solid var(--border);
+    }
+    .nav-inner{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:12px 0;
+      gap:12px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px; font-weight:700;
+      letter-spacing:.2px;
+    }
+    .logo{
+      width:38px; height:38px; border-radius:12px;
+      background:linear-gradient(135deg, rgba(176,140,90,.2), rgba(0,0,0,.05));
+      border:1px solid var(--border);
+      display:grid; place-items:center;
+      font-weight:800; color:var(--accent);
+    }
+    .nav-links{
+      display:flex; gap:14px; align-items:center; flex-wrap:wrap;
+      font-size:14px; color:var(--muted);
+    }
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      gap:8px;
+      padding:12px 14px;
+      border-radius:14px;
+      border:1px solid var(--border);
+      background:var(--card);
+      box-shadow: none;
+      font-weight:600;
+      cursor:pointer;
+      transition:transform .12s ease, box-shadow .12s ease, background .12s ease;
+      white-space:nowrap;
+    }
+    .btn:hover{transform:translateY(-1px); box-shadow:0 10px 20px rgba(0,0,0,.07)}
+    .btn.primary{
+      background:var(--accent2);
+      color:#fff;
+      border-color:rgba(255,255,255,.08);
+    }
+    .btn.ghost{
+      background:transparent;
+      border-color:transparent;
+      color:var(--muted);
+    }
+
+    /* Hero */
+    .hero{padding:34px 0 18px}
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap:18px;
+      align-items:stretch;
+    }
+    .card{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+    }
+    .hero-left{padding:22px}
+    .pill{
+      display:inline-flex; gap:8px; align-items:center;
+      padding:7px 10px;
+      border-radius:999px;
+      border:1px solid var(--border);
+      background:rgba(176,140,90,.09);
+      color:var(--accent);
+      font-weight:700;
+      font-size:13px;
+    }
+    h1{
+      margin:12px 0 10px;
+      font-size:38px;
+      line-height:1.08;
+      letter-spacing:-.6px;
+    }
+    .sub{
+      color:var(--muted);
+      font-size:16px;
+      margin:0 0 16px;
+      max-width:54ch;
+    }
+    .hero-cta{display:flex; gap:10px; flex-wrap:wrap; margin-top:8px}
+    .meta{
+      display:flex; gap:14px; flex-wrap:wrap;
+      margin-top:16px;
+      color:var(--muted);
+      font-size:13px;
+    }
+    .meta b{color:var(--text)}
+    .hero-right{
+      padding:16px;
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+    }
+    .photo{
+      border-radius:16px;
+      border:1px solid var(--border);
+      overflow:hidden;
+      height:240px;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(176,140,90,.25), transparent 55%),
+        radial-gradient(circle at 70% 40%, rgba(0,0,0,.06), transparent 50%),
+        linear-gradient(180deg, rgba(0,0,0,.02), rgba(0,0,0,.05));
+      position:relative;
+    }
+    .photo::after{
+      content:"Photo/Visuel du salon";
+      position:absolute; bottom:14px; left:14px;
+      font-weight:700; color:rgba(31,31,31,.75);
+      background:rgba(255,255,255,.65);
+      border:1px solid var(--border);
+      padding:8px 10px;
+      border-radius:12px;
+    }
+    .mini{
+      padding:14px;
+      border-radius:16px;
+      border:1px solid var(--border);
+      background:rgba(251,246,239,.55);
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:10px;
+    }
+    .mini .item{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:14px;
+      padding:12px;
+    }
+    .mini .k{font-size:12px; color:var(--muted); margin-bottom:6px}
+    .mini .v{font-weight:800}
+    .mini .v small{font-weight:700; color:var(--muted)}
+
+    /* Sections */
+    section{padding:18px 0}
+    .section-title{
+      display:flex; align-items:end; justify-content:space-between;
+      gap:12px; margin-bottom:12px;
+    }
+    .section-title h2{
+      margin:0;
+      font-size:22px;
+      letter-spacing:-.2px;
+    }
+    .section-title p{
+      margin:0;
+      color:var(--muted);
+      font-size:14px;
+      max-width:60ch;
+    }
+    .grid-3{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:12px;
+    }
+    .grid-2{
+      display:grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap:12px;
+    }
+    .box{
+      padding:16px;
+      border-radius:16px;
+      border:1px solid var(--border);
+      background:var(--card);
+    }
+    .box h3{margin:0 0 6px; font-size:16px}
+    .box p{margin:0; color:var(--muted); font-size:14px}
+    .tag{
+      display:inline-flex;
+      padding:6px 9px;
+      border-radius:999px;
+      border:1px solid var(--border);
+      font-size:12px;
+      color:var(--muted);
+      margin-top:10px;
+    }
+
+    /* Pricing */
+    .pricing{
+      padding:18px;
+      border-radius:var(--radius);
+      border:1px solid var(--border);
+      background:linear-gradient(180deg, rgba(176,140,90,.07), rgba(255,255,255,.9));
+    }
+    .price-row{
+      display:flex; justify-content:space-between; gap:12px;
+      padding:12px 0;
+      border-bottom:1px dashed rgba(0,0,0,.12);
+      align-items:flex-start;
+    }
+    .price-row:last-child{border-bottom:0}
+    .price-left{max-width:70%}
+    .price-left b{display:block}
+    .price-left span{display:block; color:var(--muted); font-size:13px; margin-top:3px}
+    .price{font-weight:900; font-size:16px}
+    .note{
+      margin-top:10px;
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    /* Testimonials */
+    .quote{
+      display:flex; flex-direction:column; gap:8px;
+      padding:16px;
+      border-radius:16px;
+      border:1px solid var(--border);
+      background:rgba(251,246,239,.55);
+    }
+    .quote p{margin:0; font-size:14px}
+    .quote .who{color:var(--muted); font-size:13px}
+
+    /* FAQ */
+    details{
+      border:1px solid var(--border);
+      background:var(--card);
+      border-radius:16px;
+      padding:14px 14px;
+    }
+    details + details{margin-top:10px}
+    summary{
+      cursor:pointer;
+      font-weight:800;
+      list-style:none;
+    }
+    summary::-webkit-details-marker{display:none}
+    details p{margin:10px 0 0; color:var(--muted); font-size:14px}
+
+    /* Contact */
+    .contact{
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap:12px;
+      align-items:stretch;
+    }
+    .contact .box{height:100%}
+    .form{
+      display:grid; gap:10px; margin-top:10px;
+    }
+    input, textarea{
+      width:100%;
+      padding:12px 12px;
+      border-radius:14px;
+      border:1px solid var(--border);
+      background:#fff;
+      font:inherit;
+    }
+    textarea{min-height:110px; resize:vertical}
+    .footer{
+      padding:22px 0 40px;
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    /* Responsive */
+    @media (max-width: 920px){
+      .hero-grid{grid-template-columns:1fr}
+      .contact{grid-template-columns:1fr}
+      h1{font-size:34px}
+    }
+    @media (max-width: 720px){
+      .grid-3{grid-template-columns:1fr}
+      .grid-2{grid-template-columns:1fr}
+      .nav-links{display:none}
+      h1{font-size:32px}
+    }
+  </style>
+</head>
+
+<body>
+  <!-- NAV -->
+  <div class="nav">
+    <div class="container">
+      <div class="nav-inner">
+        <div class="brand">
+          <div class="logo">N</div>
+          <div>
+            <div style="font-size:14px; font-weight:900; line-height:1;">Studio Nour</div>
+            <div style="font-size:12px; color:var(--muted); font-weight:600;">Esthétique • Cils • Sourcils</div>
+          </div>
+        </div>
+
+        <div class="nav-links">
+          <a href="#services">Services</a>
+          <a href="#tarifs">Tarifs</a>
+          <a href="#avis">Avis</a>
+          <a href="#faq">FAQ</a>
+          <a href="#contact">Contact</a>
+        </div>
+
+        <div style="display:flex; gap:10px; align-items:center;">
+          <a class="btn ghost" href="#contact">Devis</a>
+          <a class="btn primary" id="btnBookTop" href="#contact">Réserver</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="card hero-left">
+          <div class="pill">✨ Réservation simple • Réponse rapide</div>
+          <h1>Des soins doux, un résultat net.<br/>Réservez en 1 clic.</h1>
+          <p class="sub">
+            Soins du visage, rehaussement de cils, brow lift, épilation — tout est pensé pour que vous sortiez
+            sereine, lumineuse, et sûre de vous.
+          </p>
+
+          <div class="hero-cta">
+            <!-- Remplace le numéro WhatsApp -->
+            <a class="btn primary" id="btnWhatsAppHero" href="#">Réserver sur WhatsApp</a>
+            <!-- Remplace le téléphone -->
+            <a class="btn" id="btnCallHero" href="#">Appeler</a>
+            <a class="btn" href="#tarifs">Voir les tarifs</a>
+          </div>
+
+          <div class="meta">
+            <div>📍 <b>France</b> (à domicile / salon)</div>
+            <div>⏱️ <b>Créneaux</b> sous 48h</div>
+            <div>⭐ <b>4,9/5</b> (avis clientes)</div>
+          </div>
+        </div>
+
+        <div class="card hero-right">
+          <div class="photo" aria-label="Visuel du salon"></div>
+
+          <div class="mini">
+            <div class="item">
+              <div class="k">Réservation</div>
+              <div class="v">WhatsApp <small>+ prise RDV</small></div>
+            </div>
+            <div class="item">
+              <div class="k">Paiement</div>
+              <div class="v">Sur place <small>CB/espèces</small></div>
+            </div>
+            <div class="item">
+              <div class="k">Hygiène</div>
+              <div class="v">Protocole <small>strict</small></div>
+            </div>
+            <div class="item">
+              <div class="k">Conseil</div>
+              <div class="v">Routine <small>personnalisée</small></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="container">
+      <div class="section-title">
+        <div>
+          <h2>Services</h2>
+          <p>Des prestations claires, avec un résultat naturel et durable.</p>
+        </div>
+        <a class="btn" href="#contact">Demander un créneau</a>
+      </div>
+
+      <div class="grid-3">
+        <div class="box">
+          <h3>✨ Soin du visage</h3>
+          <p>Nettoyage + hydratation + éclat. Idéal avant un événement.</p>
+          <span class="tag">Peau lumineuse</span>
+        </div>
+        <div class="box">
+          <h3>👁️ Rehaussement de cils</h3>
+          <p>Cils recourbés naturellement, regard ouvert sans mascara.</p>
+          <span class="tag">Effet naturel</span>
+        </div>
+        <div class="box">
+          <h3>🪞 Sourcils (brow lift)</h3>
+          <p>Structure et discipline du sourcil, finition propre.</p>
+          <span class="tag">Brow sculpt</span>
+        </div>
+        <div class="box">
+          <h3>🌸 Épilation (visage)</h3>
+          <p>Finition nette, adaptée aux peaux sensibles.</p>
+          <span class="tag">Peau douce</span>
+        </div>
+        <div class="box">
+          <h3>💎 Glow routine</h3>
+          <p>Conseil routine skincare + recommandations produits.</p>
+          <span class="tag">Routine personnalisée</span>
+        </div>
+        <div class="box">
+          <h3>🎁 Pack événement</h3>
+          <p>Un combo pour être prête : peau + cils + sourcils.</p>
+          <span class="tag">Mariage / fêtes</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="tarifs">
+    <div class="container">
+      <div class="section-title">
+        <div>
+          <h2>Tarifs</h2>
+          <p>Transparents, sans surprise. Réservation simple via WhatsApp.</p>
+        </div>
+      </div>
+
+      <div class="pricing card" style="box-shadow:var(--shadow);">
+        <div class="price-row">
+          <div class="price-left">
+            <b>Soin du visage “Éclat”</b>
+            <span>45 min • nettoyage + masque + hydratation</span>
+          </div>
+          <div class="price">45€</div>
+        </div>
+
+        <div class="price-row">
+          <div class="price-left">
+            <b>Rehaussement de cils</b>
+            <span>60 min • effet naturel (teinture en option)</span>
+          </div>
+          <div class="price">55€</div>
+        </div>
+
+        <div class="price-row">
+          <div class="price-left">
+            <b>Brow lift</b>
+            <span>45 min • structure + finition</span>
+          </div>
+          <div class="price">40€</div>
+        </div>
+
+        <div class="price-row">
+          <div class="price-left">
+            <b>Épilation visage</b>
+            <span>15–20 min • lèvres / menton / joues</span>
+          </div>
+          <div class="price">15€</div>
+        </div>
+
+        <div class="price-row">
+          <div class="price-left">
+            <b>Pack événement (peau + cils + sourcils)</b>
+            <span>Durée variable • le plus demandé</span>
+          </div>
+          <div class="price">120€</div>
+        </div>
+
+        <div class="note">
+          * Tarifs indicatifs. Les options (teinture, soins spécifiques) sont confirmées avant la prestation.
+        </div>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;">
+          <a class="btn primary" id="btnWhatsAppPricing" href="#">Réserver (WhatsApp)</a>
+          <a class="btn" href="#avis">Voir les avis</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="avis">
+    <div class="container">
+      <div class="section-title">
+        <div>
+          <h2>Avis clientes</h2>
+          <p>Quelques retours (à remplacer par de vrais avis dès que possible).</p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="quote">
+          <p>“Super douce, très pro. Mes cils sont magnifiques et tiennent vraiment.”</p>
+          <div class="who">— Sarah • Rehaussement</div>
+        </div>
+        <div class="quote">
+          <p>“Résultat naturel, sourcils propres sans en faire trop. J’ai adoré.”</p>
+          <div class="who">— Inès • Brow lift</div>
+        </div>
+        <div class="quote">
+          <p>“Le soin visage m’a donné un glow incroyable. Je reviens le mois prochain.”</p>
+          <div class="who">— Lina • Soin éclat</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="container">
+      <div class="section-title">
+        <div>
+          <h2>FAQ</h2>
+          <p>Les réponses aux questions les plus fréquentes.</p>
+        </div>
+      </div>
+
+      <details>
+        <summary>Comment réserver ?</summary>
+        <p>Vous cliquez sur “Réserver sur WhatsApp”, vous envoyez votre prestation + la ville, et je vous propose 2–3 créneaux.</p>
+      </details>
+      <details>
+        <summary>Combien de temps ça dure ?</summary>
+        <p>En général : soin visage 45 min, rehaussement 60 min, brow lift 45 min (selon besoins).</p>
+      </details>
+      <details>
+        <summary>Est-ce adapté aux peaux sensibles ?</summary>
+        <p>Oui, on adapte les produits et la technique. Indiquez simplement vos sensibilités au moment de la réservation.</p>
+      </details>
+      <details>
+        <summary>Y a-t-il un acompte ?</summary>
+        <p>Optionnel. Pour certains créneaux très demandés, un acompte peut être demandé (confirmé avant).</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-title">
+        <div>
+          <h2>Contact & Réservation</h2>
+          <p>Le plus rapide : WhatsApp. Sinon, formulaire ci-dessous.</p>
+        </div>
+      </div>
+
+      <div class="contact">
+        <div class="box">
+          <h3>Réserver maintenant</h3>
+          <p style="color:var(--muted); margin:0;">Réponse rapide, créneaux sous 48h selon disponibilités.</p>
+
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;">
+            <a class="btn primary" id="btnWhatsAppContact" href="#">WhatsApp</a>
+            <a class="btn" id="btnCallContact" href="#">Appeler</a>
+            <a class="btn" id="btnEmailContact" href="#">Email</a>
+          </div>
+
+          <div class="form">
+            <input id="name" placeholder="Votre nom" />
+            <input id="service" placeholder="Prestation (ex: rehaussement de cils)" />
+            <input id="city" placeholder="Ville / arrondissement" />
+            <textarea id="msg" placeholder="Votre message (ex: 'Je veux un RDV cette semaine, plutôt l’après-midi')"></textarea>
+            <button class="btn primary" id="btnSendWhatsApp">Envoyer sur WhatsApp</button>
+            <div style="font-size:12px; color:var(--muted);">
+              En cliquant, votre message sera envoyé via WhatsApp (aucune donnée n’est stockée sur ce site).
+            </div>
+          </div>
+        </div>
+
+        <div class="box">
+          <h3>Localisation</h3>
+          <p style="color:var(--muted); margin:0;">Remplace la carte par ton adresse réelle (Google Maps embed).</p>
+
+          <div style="margin-top:12px; border-radius:16px; overflow:hidden; border:1px solid var(--border); height:260px; background:rgba(0,0,0,.04); display:grid; place-items:center;">
+            <div style="color:var(--muted); font-weight:700; text-align:center; padding:14px;">
+              📍 Carte Google Maps ici<br/>
+              <span style="font-weight:600; font-size:12px;">(embed à remplacer)</span>
+            </div>
+          </div>
+
+          <div style="margin-top:12px; color:var(--muted); font-size:13px;">
+            <b style="color:var(--text);">Horaires :</b> Lun–Sam • 10h–19h<br/>
+            <b style="color:var(--text);">Infos :</b> Merci d’arriver à l’heure. Annulation 24h à l’avance.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container" style="display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+      <div>© <span id="year"></span> Studio Nour — Tous droits réservés.</div>
+      <div style="display:flex; gap:12px;">
+        <a href="#services">Services</a>
+        <a href="#tarifs">Tarifs</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ====== À MODIFIER (IMPORTANT) ======
+    const WHATSAPP_NUMBER_INTL = "33600000000"; // ex: 33612345678 (France: 33 + sans le 0)
+    const PHONE_NUMBER = "+33 6 00 00 00 00";
+    const EMAIL = "contact@studionour.fr";
+
+    // Pré-remplissage message WhatsApp
+    function waLink(text){
+      const encoded = encodeURIComponent(text);
+      return `https://wa.me/${WHATSAPP_NUMBER_INTL}?text=${encoded}`;
+    }
+
+    // Boutons directs
+    document.getElementById("btnWhatsAppHero").href =
+      waLink("Bonjour, je souhaite réserver un rendez-vous. Prestation : ____ / Ville : ____ / Disponibilités : ____");
+    document.getElementById("btnWhatsAppPricing").href =
+      waLink("Bonjour, je souhaite réserver. Prestation : ____ / Ville : ____ / Disponibilités : ____");
+    document.getElementById("btnWhatsAppContact").href =
+      waLink("Bonjour, je souhaite réserver un rendez-vous. Prestation : ____ / Ville : ____ / Disponibilités : ____");
+
+    document.getElementById("btnCallHero").href = `tel:${PHONE_NUMBER.replaceAll(" ", "")}`;
+    document.getElementById("btnCallContact").href = `tel:${PHONE_NUMBER.replaceAll(" ", "")}`;
+    document.getElementById("btnEmailContact").href = `mailto:${EMAIL}`;
+
+    // Form -> WhatsApp
+    document.getElementById("btnSendWhatsApp").addEventListener("click", () => {
+      const name = document.getElementById("name").value.trim();
+      const service = document.getElementById("service").value.trim();
+      const city = document.getElementById("city").value.trim();
+      const msg = document.getElementById("msg").value.trim();
+
+      const text =
+        `Bonjour, je souhaite réserver un rendez-vous.\n` +
+        `Nom : ${name || "—"}\n` +
+        `Prestation : ${service || "—"}\n` +
+        `Ville : ${city || "—"}\n` +
+        `Message : ${msg || "—"}`;
+
+      window.open(waLink(text), "_blank", "noopener,noreferrer");
+    });
+
+    // Année footer
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
